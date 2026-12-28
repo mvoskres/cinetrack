@@ -2141,3 +2141,7 @@ body.mn-on .mn-sh.over{z-index:900;} /* opened from a title card (ts-bg 800) */
 .ct-menu button.ct-off .i{visibility:hidden;}
 .ct-menu button.on:not(.ct-seg button) .i{color:var(--gold);}
 @media(max-width:480px){#personBar .pk-sortb .pk-sortc{display:none;}}
+
+/* 1.52 «Рік»: the poster with the title's name along its bottom edge */
+.game-shot.portrait{position:relative;}
+.game-cap{position:absolute;left:0;right:0;bottom:0;padding:1.6rem .9rem .7rem;background:linear-gradient(transparent,rgba(0,0,0,.82));color:#fff;font-weight:700;font-size:1rem;line-height:1.25;text-align:center;}

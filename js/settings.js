@@ -186,7 +186,7 @@ function _buildBackup(incK){
     watched,watching,planned,hidden,
     trackedPeople:_trackedPeople,
     collCache:_collCache,collDetails:_collDetails,skippedParts:_skippedParts,unresolvable:_unresolvable,
-    gameBestScore:_gameBest.frame.streak,gameRoundBest:_gameBest.frame.round,gameActorBest:_gameBest.actor.streak,gameActorRound:_gameBest.actor.round,gameQuoteBest:_gameBest.quote.streak,gameQuoteRound:_gameBest.quote.round,gameBackdropCache:_gameBackdropCache,
+    gameBestScore:_gameBest.frame.streak,gameRoundBest:_gameBest.frame.round,gameActorBest:_gameBest.actor.streak,gameActorRound:_gameBest.actor.round,gameQuoteBest:_gameBest.quote.streak,gameQuoteRound:_gameBest.quote.round,gameDirBest:_gameBest.director.streak,gameDirRound:_gameBest.director.round,gameYearBest:_gameBest.year.streak,gameYearRound:_gameBest.year.round,gameBackdropCache:_gameBackdropCache,
     personCache:(_personCachePrune(),_personCache),resolveCache:_resolveCache,tmdbFind:_findCache,
     statsTmdb:_sxT,statsPeople:_sxP,ukTitles:_ukList,accent:accentNow(),views:_viewDef}; /* no apiCache: it expires in 24h anyway */
 }
@@ -450,7 +450,7 @@ function _applyBackup(data){
   if(nColl){Object.assign(_collCache,nColl);_collCacheSave();}
   if(nSkip){Object.assign(_skippedParts,nSkip);_skippedSave();}
   if(nUnres){Object.assign(_unresolvable,nUnres);_unresolvableSave();}
-  for(const [t,ks,kr] of [['frame','gameBestScore','gameRoundBest'],['actor','gameActorBest','gameActorRound'],['quote','gameQuoteBest','gameQuoteRound']]){
+  for(const [t,ks,kr] of [['frame','gameBestScore','gameRoundBest'],['actor','gameActorBest','gameActorRound'],['quote','gameQuoteBest','gameQuoteRound'],['director','gameDirBest','gameDirRound'],['year','gameYearBest','gameYearRound']]){
     const gb=_i(data[ks],0,1e6),gr=_i(data[kr],0,1e6),b=_gameBest[t];
     if(gb!==null&&gb>b.streak)b.streak=gb;
     if(gr!==null&&gr>b.round)b.round=gr;
@@ -604,6 +604,7 @@ function doImport(e,mode,asked){
 
 /* ── VERSION and CHANGELOG: newest first; bump APP_VERSION and add an entry with every change pushed to the site ── */
 const CHANGELOG=[
+  {v:'1.52',d:'28.12.2026',n:['Дві нові гри. «Режисер»: фото режисера фільму, який ти переглянув, і чотири фільми, вгадай, який знято ним. «Рік»: постер із переглянутого і чотири роки поруч, обери рік виходу','Щойно доданий тайтл одразу показується в списку українською назвою, а не англійською до наступного відкриття застосунку','На компʼютері всі сім ігор стоять в один ряд']},
   {v:'1.51.1',d:'22.11.2026',n:['«Назад» повертає туди, звідки перейшов: зі списку чи Рекомендацій, відкритих зі Статистики, — у Статистику на те саме місце; з Франшиз, відкритих із картки, — до картки','Рекомендації: «Назад» із жанру чи прихованих повертає до підбірок, а не виходить зі сторінки']},
   {v:'1.51',d:'22.11.2026',n:['«Дивлюсь» розкладено на полиці за тим, що робити: «Є нові серії», «Чекаю нову серію», «Усе переглянуто», «Фільми»','Коли «+ серія» натиснути не можна, кнопка приглушена, а під лічильником написано чому','У картці серіалу ✓ стоять на переглянутих серіях, а на поточній написано «далі»','Застосунок відкривається на списку, з яким ти працював востаннє; на іконці застосунку на телефоні є ярлики Дивлюсь, Планую, Пошук','Після «Переглянуто» з\'являється кнопка «★ Оцінити»; зірки більші, під ними «N з 10»','На телефоні кнопки легше влучити пальцем; повторне натискання розділу в меню гортає сторінку нагору','Пошук: окремо «Люди» і «Фільми й серіали»; якщо пошук у списку нічого не знайшов, можна одразу шукати цю назву в базі','«Усі ›» на полиці відкриває всю категорію сіткою; на телефоні сортування сховане під значком ⇅','Франшизи шукаються й за назвою фільму всередині, назви українською','Люди: «Не стежити» можна скасувати; у сортуванні фільмографії можна обрати вигляд — десятиліттями чи одним списком','Рекомендації: «Додати» працює без ключа OMDb, головна дія — «Запланувати», є пошук серед прихованих і зрозуміле повідомлення, коли TMDB не відповідає','Статистика: на рядки можна натиснути, підписи «IMDb», виправлені відмінки','Ігри: видно твій рекорд, а коли TMDB не відповідає — кнопка «Спробувати ще»','У повідомленні про оновлення є кнопка «Що нового», а з історії змін можна повернутися в Налаштування','З вікна редагування прибрано поле «Категорія»']},
   {v:'1.50',d:'16.11.2026',n:['Картка «Почнімо»: покрокова інструкція, як отримати ключ TMDB, і який із двох ключів потрібен','Крок 2: головна кнопка «Обрати з популярного» — одразу до популярного й найкращого','Від 1-го до 19-го переглянутого — рядок над списком: оціни переглянуте, скільки до Статистики (10) й Ігор (20); ✕ ховає назавжди']},

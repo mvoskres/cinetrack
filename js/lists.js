@@ -231,7 +231,7 @@ async function addW(id){
   watching=watching.filter(x=>x.imdbID!==id);
   planned =planned.filter(x=>x.imdbID!==id);
   watched.unshift({id:Date.now(),imdbID:id,title:m.Title,poster:ps(m.Poster),year:m.Year,type:m.Type,genre:m.Genre||'',country:m.Country||'',imdbUrl:`https://www.imdb.com/title/${id}/`,imdbRating:(m.imdbRating&&m.imdbRating!=='N/A')?m.imdbRating:null,...mv,customCategory:gc(m),rating:0,comment:'',addedAt:Date.now()});
-  saveAll();rWatched();rWatching();rPlanned();rDash();toast(`«${m.Title}» додано до переглянутих`,'ok',3400,id);
+  saveAll();rWatched();rWatching();rPlanned();rDash();toast(`«${tn({imdbID:id,title:m.Title})}» додано до переглянутих`,'ok',3400,id);setTimeout(_ukListFill,0);
   return true;
 }
 /* Дивлюсь item that is a second viewing of something in Переглянуте: flagged by «Дивитись знову», or (older data)
@@ -250,7 +250,7 @@ async function addWn(id){
   const mv=_mvFields(id,m,[planned,watched]);
   planned =planned.filter(x=>x.imdbID!==id);
   watching.unshift({id:Date.now(),imdbID:id,title:m.Title,poster:ps(m.Poster),year:m.Year,type:m.Type,genre:m.Genre||'',country:m.Country||'',imdbUrl:`https://www.imdb.com/title/${id}/`,imdbRating:(m.imdbRating&&m.imdbRating!=='N/A')?m.imdbRating:null,...mv,customCategory:gc(m),season:1,episode:1,totalSeasons:parseInt(m.totalSeasons)||1,addedAt:Date.now()});
-  saveAll();rWatched();rWatching();rPlanned();rDash();toast(`«${m.Title}» додано до "Дивлюсь"`,'ok');
+  saveAll();rWatched();rWatching();rPlanned();rDash();toast(`«${tn({imdbID:id,title:m.Title})}» додано до "Дивлюсь"`,'ok');setTimeout(_ukListFill,0);
   return true;
 }
 async function addPl(id){
@@ -260,7 +260,7 @@ async function addPl(id){
   const m=_pendingMap[id]||await aFetch(`i=${id}`);
   if(!m||m.Response==='False'||!m.Title){toast(`OMDb: ${m?.Error||'немає даних'}`,'err',3600);return false;}
   planned.unshift({id:Date.now(),imdbID:id,title:m.Title,poster:ps(m.Poster),year:m.Year,type:m.Type,genre:m.Genre||'',country:m.Country||'',imdbUrl:`https://www.imdb.com/title/${id}/`,imdbRating:(m.imdbRating&&m.imdbRating!=='N/A')?m.imdbRating:null,..._mvFields(id,m,[watched,watching]),customCategory:gc(m),addedAt:Date.now()});
-  saveAll();rPlanned();rDash();toast(`«${m.Title}» заплановано`,'ok');
+  saveAll();rPlanned();rDash();toast(`«${tn({imdbID:id,title:m.Title})}» заплановано`,'ok');setTimeout(_ukListFill,0);
   return true;
 }
 

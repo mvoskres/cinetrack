@@ -95,3 +95,6 @@
 .gx-chev{flex:none;color:var(--muted);font-size:1.5rem;line-height:1;}
 .gx-back{display:flex;width:fit-content;align-items:center;gap:.4rem;min-height:40px;padding:0 .9rem 0 .7rem;margin-bottom:.8rem;border-radius:10px;background:var(--ink-3);border:1px solid var(--line);color:var(--text);font:600 .88rem var(--sans);cursor:pointer;}
 .gx-back span{font-size:1.25rem;line-height:1;margin-top:-2px;}
+/* 1.52: seven games — one row of seven on a wide screen, 4 + 3 on a narrower one */
+@media(min-width:701px){.gx-types{grid-template-columns:repeat(4,minmax(0,1fr));}}
+@media(min-width:1100px){.gx-types{grid-template-columns:repeat(7,minmax(0,1fr));gap:.55rem;}.gx-th{height:64px;}}
